@@ -180,7 +180,7 @@
     <string name="action_got_it">Got it</string>
     <string name="toast_open_shizuku_failed">Unable to open Shizuku: %1$s</string>
     <string name="fail_probe">probe failed: environment not ready or /dev/uhid / tracefs unavailable</string>
-    <string name="fail_leak">leak did not return a KASLR slide (reboot and retry)</string>
+    <string name="fail_leak">leak got no KASLR slide: firmware not calibrated (TIMER_SITE_LOW21=0x1a1758 is from the 17.3.5.8 build). Rebooting does NOT help; calibrate from this device OTA/boot.img and rebuild wacom</string>
     <string name="fail_makeko">failed to build kernelsu.ko for the slide</string>
     <string name="fail_chain">full chain failed or su check ok not seen</string>
 </resources>

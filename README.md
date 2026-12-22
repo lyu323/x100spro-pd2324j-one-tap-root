@@ -20,6 +20,32 @@
 `VERMAGIC_SUFFIX` 是 ` SMP preempt mod_unload modversions vivo aarch64`（**带 vivo 私有尾串**）——
 正好绕开历史 iQOO Neo8 上「官方 GKI LKM 缺 vivo 尾串 → `Exec format error` → TIMEOUT」那个死结。
 
+## ⚠ v1.1.0：实测反馈「leak 未拿到 KASLR slide」—— 已确认不是重启能修的
+
+真机日志（`model=V2324HA / device=PD2324 / incremental=261119162915`）：
+
+```
+[!] tracefs: timer call site not found (timers=512)
+[FAIL] leak 未拿到 KASLR slide（可重启后再试）
+```
+
+`wacom-x100s-17.3.5.8` 是静态编译二进制，`src/target.h` 写死
+`TIMER_SITE_LOW21 0x1a1758` / `TIMER_SITE_STATIC 0xffffffc0081a1758`（= `do_timer_create+0xa8`）
+/ `TIMER_ALLOC 0x108`；`src/trace.c:359` 要求 kmem 记录的调用点低 21 位等于它。
+本机 17.3.6.11 是另一份内核镜像（同 `uname -r`，符号/布局全不同）→ 512 个 timer 全不命中。
+**重启、重试、换管理器都改不了编译期常量。**
+
+v1.1.0 的改动：
+- `preflight` 从「内核串一致就 ready」改成 **fail-closed 标定闸门**，
+  `reason=` 直接写出资产对应构建与本机实读值、明确指出需现场标定；
+  新增 `calibration=required` / `asset_*` 诊断行
+- `fail_leak` 与首页警告不再提示「可重启后再试」，改为精确原因
+- `MainActivity.serviceArgs().version` 10 → 11（UserService 代码变了，否则 Shizuku 复用旧 daemon）
+- 一键在标定完成前被拦截，**避免把旧固件的写原语地址用到另一份内核上导致 panic**
+
+**修复工具包（现场标定流程 + GitHub 上收拢的移植/符号解析工具）**：
+https://github.com/lyu323/x100spro-pd2324j-kernel-calibration
+
 ## 一键怎么用
 
 1. 手机装一个 **KSU 系管理器**（KernelSU / KernelSU-Next / SukiSU-Nova / FinaSU / BakaSU，或自定义包名），以及 **Shizuku** 并启动（无线调试，或已有 root 时用 root 启动）。

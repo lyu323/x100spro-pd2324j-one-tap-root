@@ -1012,7 +1012,7 @@ public class MainActivity extends Activity {
                 .processNameSuffix("x100s")
                 .debuggable(false)
                 // 用户服务代码有变更时必须递增；值不变 Shizuku 会复用旧 daemon。
-                .version(10);
+                .version(11);
     }
 
     // ------------------------------------------------------------------ flow

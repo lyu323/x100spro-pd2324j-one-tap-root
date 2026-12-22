@@ -52,6 +52,32 @@ final class Toolkit {
     static final String BUILD_INCREMENTAL = "";    // ro.build.version.incremental
     static final String TARGET_FIRMWARE = "PD2324J_A_17.3.6.11.W10.V000L1";
     static final String TARGET_DEVICE_LABEL = "vivo X100S Pro / PD2324J";
+
+    /**
+     * ★★ v1.1.0 标定闸门 —— 修「重启多少次都是 leak 未拿到 KASLR slide」。
+     *
+     * 根因（已核对上游 C 源码，不是竞态、不是重启能解决的）：
+     *   src/target.h   TIMER_SITE_LOW21 0x1a1758 / TIMER_SITE_STATIC 0xffffffc0081a1758
+     *                  TIMER_ALLOC 0x108 / TIMER_BURST 512
+     *   src/trace.c:359 calibrate_slide() 要求 kmem_cache_alloc 记录的
+     *                  (site & 0x1fffff) == TIMER_SITE_LOW21 且 bytes_req/alloc == 0x108；
+     *                  找不到就打印 "timer call site not found (timers=512)"。
+     *   这些常量是 17.3.5.8 内核镜像里 do_timer_create 内 kmem_cache_alloc 调用点的
+     *   链接时地址（do_timer_create=0xffffffc0081a16b0，site=+0xa8）。
+     *   本机 17.3.6.11 是另一份内核镜像：同 uname -r，但 .text 布局、调用点 low21、
+     *   对象大小、113778 个符号地址全不同 → 必然 512 个 timer 全不匹配。
+     *
+     * v1.0.0 只校验内核串就给 verdict=ready，是**假就绪**：环境检查打勾、资产打勾，
+     * 到第 4 步才失败，还提示"可重启后再试"，把人引向无效重启。
+     * v1.1.0 改成 fail-closed：资产对应构建与本机实读值不一致 → blocked，
+     * 中文原因直接指出需要现场标定，并禁止跑内核写原语（避免写偏 panic）。
+     */
+    static final String ASSET_MODEL = "V2359A";
+    static final String ASSET_DEVICE = "PD2309";
+    static final String ASSET_INCREMENTAL = "261204204332";
+    static final String ASSET_BUILD_TAG = "x100s-17.3.5.8";
+    static final String ASSET_TIMER_SITE_LOW21 = "0x1a1758";
+    static final boolean CALIBRATION_REQUIRED = true;
     static final String MANAGER_PKG = Paths.MANAGER_PKG;
 
     /** asset path, target path, octal mode, sha256 */
@@ -402,8 +428,30 @@ final class Toolkit {
         }
         warn.append("上游资产来自 17.3.5.8 同内核串构建，本固件 17.3.6.11 未经上游真机验证；");
         warn.append("若 probe/leak 或 slide 异常，普通重启即可回到干净状态，不要同一 boot 重跑。");
+        // —— ★ v1.1.0 标定闸门（fail-closed）——
+        boolean uncalibrated = CALIBRATION_REQUIRED
+                && (TARGET_MODEL.isEmpty() || TARGET_DEVICE.isEmpty()
+                    || BUILD_INCREMENTAL.isEmpty()
+                    || !ASSET_BUILD_TAG.equals("pd2324j-17.3.6.11"));
+        if (uncalibrated) {
+            reason.append("本机固件未标定：APK 内 13 个资产与 wacom 二进制按 ")
+                    .append(ASSET_BUILD_TAG).append("（").append(ASSET_MODEL).append("/")
+                    .append(ASSET_DEVICE).append("/").append(ASSET_INCREMENTAL)
+                    .append("）编译；本机实读 model=").append(model)
+                    .append(" device=").append(device).append(" incremental=").append(incr)
+                    .append("。内核串相同但内核镜像不同，TIMER_SITE_LOW21=")
+                    .append(ASSET_TIMER_SITE_LOW21)
+                    .append(" 与本机 do_timer_create 调用点不匹配；重启无效、重试无效，")
+                    .append("需从本机 OTA/boot.img 现场标定后重编译 wacom；");
+        }
         String verdict = (reason.length() == 0) ? "ready" : "blocked";
-        return "verdict=" + verdict + "\nreason=" + reason + "\nwarning=" + warn + "\n" + info;
+        return "verdict=" + verdict + "\nreason=" + reason + "\nwarning=" + warn
+                + "\ncalibration=" + (uncalibrated ? "required" : "ready")
+                + "\nasset_build=" + ASSET_BUILD_TAG + " / " + ASSET_MODEL + " / "
+                + ASSET_DEVICE + " / " + ASSET_INCREMENTAL
+                + "\nasset_timer_site_low21=" + ASSET_TIMER_SITE_LOW21
+                + "\nasset_symbols=symbols-17.3.5.8.txt (113778 行)"
+                + "\n" + info;
     }
 
     // ------------------------------------------------------------ probe / leak
