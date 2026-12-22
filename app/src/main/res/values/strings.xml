@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+    <string name="app_name">X100S Pro 一键临时 Root</string>
+
+    <string name="language_switch_label">EN</string>
+    <string name="language_switch_description">切换到英文</string>
+    <string name="toast_language_busy">任务执行中，暂时无法切换语言</string>
+    <string name="github_button_description">打开 GitHub 仓库</string>
+    <string name="github_repo_url" translatable="false">https://github.com/lyu323/x100spro-pd2324j-one-tap-root</string>
+    <string name="toast_github_unavailable">无法打开浏览器，已复制 GitHub 地址</string>
+
+    <string name="tab_home">首页</string>
+    <string name="tab_terminal">终端</string>
+    <string name="tab_log">日志</string>
+    <string name="tab_about">关于</string>
+
+    <string name="header_kicker">VIVO X100S PRO  ·  PD2324J</string>
+    <string name="header_title">临时 Root</string>
+    <string name="header_subtitle">17.3.6.11  ·  6.1.172  ·  CVE-2026-99491 + KernelSU</string>
+
+    <string name="status_waiting_shizuku">等待 Shizuku</string>
+    <string name="status_initial_subtitle">先安装并启动 Shizuku，然后回到这里。</string>
+    <string name="detail_device">设备</string>
+    <string name="detail_firmware">固件</string>
+    <string name="detail_kernel">内核</string>
+    <string name="detail_manager">管理器</string>
+
+    <string name="manager_kicker">ROOT 管理器</string>
+    <string name="manager_switch">切换</string>
+    <string name="manager_hint">预选 KernelSU / KernelSU-Next / SukiSU-Nova / FinaSU / BakaSU 或自定义包名；点“切换”选择已装的管理器，使用其 libksud.so 里的 ksud 与 6.1 kernelsu.ko。</string>
+
+    <string name="steps_title">执行步骤</string>
+    <string name="step_check_title">环境检查</string>
+    <string name="step_assets_title">准备资产</string>
+    <string name="step_manager_title">准备 Root 管理器</string>
+    <string name="step_selinux_title">探测 + KASLR Slide</string>
+    <string name="step_fake_title">99491 + KernelSU</string>
+    <string name="step_verify_title">验证 Root</string>
+    <string name="step_clean_title">清理痕迹</string>
+    <string name="step_pending">待执行</string>
+
+    <string name="action_one_click">一键临时 Root</string>
+    <string name="action_check_only">仅检查环境</string>
+    <string name="action_open_shizuku">打开 Shizuku</string>
+    <string name="action_clean_traces">清理 root 痕迹</string>
+    <string name="button_running">执行中…</string>
+    <string name="home_warning">仅用于你本人、固件 PD2324J_A_17.3.6.11.W10.V000L1 的 vivo X100S Pro。\n不写 boot / init_boot / vbmeta / super；重启后 root 消失。\n临时 root 成功后清理临时痕迹（slide、kernelsu-332-final.ko、ksu_stage.sh、timer.log 等）；/data/adb 下 KernelSU 用户态目录保留。</string>
+
+    <string name="terminal_title">命令终端</string>
+    <string name="terminal_hint">root 后走 su -c（u:r:ksu:s0）</string>
+    <string name="terminal_input_hint">id / getenforce / ls -l /data/adb</string>
+    <string name="action_run">执行</string>
+    <string name="terminal_service_disconnected">[错误] Shizuku 用户服务未连接</string>
+    <string name="terminal_exception">[异常] %1$s</string>
+
+    <string name="log_title">运行日志</string>
+    <string name="action_copy">复制</string>
+    <string name="action_clear">清空</string>
+    <string name="toast_copy_failed">复制失败</string>
+    <string name="toast_log_copied">日志已复制</string>
+
+    <string name="about_device">适用设备</string>
+    <string name="about_firmware">适用固件</string>
+    <string name="about_method">提权方式</string>
+    <string name="about_manager">Root 管理器</string>
+    <string name="about_manager_value">来自所选管理器 APK 的 libksud.so</string>
+    <string name="about_bridge">执行桥</string>
+    <string name="about_bridge_value">Shizuku UserService（shell, uid 2000）</string>
+    <string name="about_partitions">写入分区</string>
+    <string name="about_partitions_value">无（不写 boot / init_boot / vbmeta / super）</string>
+    <string name="about_notes_title">使用边界</string>
+    <string name="about_notes_text">· 只适用于你自己的设备，内核必须正好是 6.1.172-android14-11-maybe-dirty。
+· 本固件 17.3.6.11 未在上游真机验证清单内；资产来自同内核串的 17.3.5.8 构建，成功率不保证。\n· 每次重启后都要重新执行，slide 每个 boot 不同；每个 clean boot 只执行一次一键流程。\n· 提权过程中不要杀 App，不要断电，不要同时安装/更新管理器。\n· 选择已装的 KSU 系管理器；App 会从其 libksud.so 提取 ksud 与 6.1 kernelsu.ko。\n· 如果手机出现异常，普通重启即可清除临时 root 运行时。</string>
+    <string name="about_credits_title">开源与许可</string>
+    <string name="about_credits_text">PD2403-port / wacom-native / RootMyZ9Turbo：上游参考。\nShizuku：RikkaApps / Shizuku-API。\nKernelSU：GPL-2.0（内置 ksud 3.3.2-7 与 kernelsu.ko 来自已装管理器）。\n本项目仅包含个人设备适配，不重新分发管理器 APK。</string>
+
+    <string name="status_shizuku_granted">已连接 / 已授权</string>
+    <string name="status_shizuku_denied">已连接 / 未授权</string>
+    <string name="status_shizuku_not_running">未运行</string>
+    <string name="status_running_title">正在执行</string>
+    <string name="status_running_subtitle">请保持屏幕亮起，不要锁屏或断开 Shizuku。</string>
+    <string name="status_offline_subtitle">先启动 Shizuku，再回到这里。本机目标内核 6.1.172-android14-11-maybe-dirty。</string>
+    <string name="status_auth_title">等待授权</string>
+    <string name="status_auth_subtitle">点一键临时 Root 时会弹出 Shizuku 授权请求。</string>
+    <string name="status_binding_title">正在连接</string>
+    <string name="status_binding_subtitle">Shizuku 用户服务正在启动。</string>
+    <string name="status_rooted_title">已取得临时 root</string>
+    <string name="status_rooted_subtitle">KernelSU 已加载；重启后自动恢复原状。</string>
+    <string name="status_ready_title">就绪</string>
+    <string name="status_ready_subtitle">环境已连接，可以执行一键临时 Root。</string>
+    <string name="status_failed_title">执行失败</string>
+
+    <string name="log_service_connected">Shizuku 用户服务已连接</string>
+    <string name="log_service_disconnected">Shizuku 用户服务已断开</string>
+    <string name="log_permission_granted">Shizuku 权限已授权</string>
+    <string name="log_permission_denied">Shizuku 权限被拒绝</string>
+    <string name="toast_permission_required">需要 Shizuku 权限才能执行</string>
+    <string name="log_bind_failed">bindUserService 失败: %1$s</string>
+    <string name="log_bind_timeout">用户服务绑定超时</string>
+    <string name="toast_connecting_retry">正在连接 Shizuku 用户服务，请稍后再试</string>
+    <string name="toast_connecting_ellipsis">正在连接 Shizuku 用户服务…</string>
+    <string name="log_check_header">=== 环境检查 ===\n%1$s\n</string>
+    <string name="toast_check_passed">环境检查通过</string>
+    <string name="toast_check_failed">环境检查未通过，请看日志</string>
+    <string name="log_check_failed">检查失败: %1$s</string>
+
+    <string name="dialog_clean_title">清理 root 痕迹</string>
+    <string name="dialog_clean_message">"将删除以下已知痕迹：\n\n· /data/local/tmp/tr99491-hal-v2/ 下的 slide、kernelsu-332-final.ko、root/\n· /data/local/tmp/ksu_stage.sh、timer.log、su_manager_pkg、ksud_path\n· /data/local/rms、/data/local/vdat 等\n\n保留内核模块与 /data/adb 下 KernelSU 用户态目录（重启后失效）。\n界面已显示的日志不受影响；删除后不可恢复。"</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm_delete">确认删除</string>
+    <string name="log_clean_header">=== 清理 root 痕迹 ===\n%1$s</string>
+    <string name="toast_traces_cleaned">root 痕迹已清理</string>
+    <string name="toast_traces_incomplete">痕迹清理未完成，请查看日志</string>
+    <string name="log_clean_failed">清理失败: %1$s</string>
+    <string name="toast_clean_failed">清理失败，请查看日志</string>
+
+    <string name="toast_checking_manager">正在校验 Root 管理器，请稍候</string>
+    <string name="log_root_start">=== 一键临时 Root 开始 ===</string>
+    <string name="state_checking">检查中</string>
+    <string name="state_not_passed">未通过</string>
+    <string name="state_rooted">已 root</string>
+    <string name="state_passed">通过</string>
+    <string name="state_not_selected">未选择</string>
+    <string name="state_validating">校验中</string>
+    <string name="state_invalid">无效</string>
+    <string name="state_extracting">解压中</string>
+    <string name="state_failed">失败</string>
+    <string name="state_done">完成</string>
+    <string name="state_preparing">准备中</string>
+    <string name="state_prepare_failed">准备失败</string>
+    <string name="state_switching">切换中</string>
+    <string name="state_running">执行中</string>
+    <string name="state_not_loaded">未加载</string>
+    <string name="state_loaded">已加载</string>
+    <string name="state_verifying">验证中</string>
+    <string name="state_succeeded">成功</string>
+    <string name="state_cleaning">清理中</string>
+    <string name="state_cleaned">已清理</string>
+    <string name="state_incomplete">未完成</string>
+
+    <string name="fail_preflight">环境检查未通过：%1$s</string>
+    <string name="fail_already_rooted">当前已经是临时 root 状态；重启手机后再执行</string>
+    <string name="fail_select_manager">请先点“切换”选择 Root 管理器</string>
+    <string name="manager_validation_failed">Root 管理器校验失败：%1$s</string>
+    <string name="fail_assets">资产安装失败</string>
+    <string name="fail_manager_prepare">Root 管理器准备失败：%1$s</string>
+    <string name="fail_selinux">SELinux 没有切到 Permissive</string>
+    <string name="log_fake_start">99491 完整链开始（最长约 3 分钟）…</string>
+    <string name="fail_late_load">late-load 未完成，请查看日志中的 KernelSU 与 feature 状态</string>
+    <string name="fail_root_verify">root 验证未通过，请查看日志</string>
+    <string name="log_root_ready">=== 临时 root 已就绪 ===</string>
+    <string name="toast_root_ready_all">临时 root 已就绪，痕迹已清理并打开管理器</string>
+    <string name="toast_root_ready_clean_failed">临时 root 已就绪，但痕迹清理未完成，请查看日志</string>
+    <string name="toast_root_ready_launch_failed">临时 root 已就绪，但自动打开管理器失败，请手动打开</string>
+    <string name="toast_root_ready_both_failed">临时 root 已就绪，但痕迹清理和自动打开管理器未完成，请查看日志</string>
+    <string name="log_exception">异常: %1$s</string>
+    <string name="fail_exception">执行异常，请查看日志</string>
+
+    <string name="checking_manager_label">校验中 · %1$s</string>
+    <string name="manager_custom_label">自定义 · %1$s</string>
+    <string name="toast_bad_package">包名格式不正确</string>
+    <string name="toast_switch_while_busy">任务执行中，请稍后再切换</string>
+    <string name="toast_authorize_first">请先完成 Shizuku 授权并连接用户服务</string>
+    <string name="error_validation_exception">校验服务异常：%1$s</string>
+    <string name="error_no_validation_result">校验无返回</string>
+    <string name="fallback_see_log">请查看日志</string>
+    <string name="log_manager_valid">Root 管理器校验通过：%1$s</string>
+    <string name="toast_manager_selected">已校验并选择：%1$s</string>
+
+    <string name="manager_dialog_title">选择 Root 管理器</string>
+    <string name="manager_dialog_custom">自定义包名…</string>
+    <string name="custom_manager_dialog_title">自定义 Root 管理器包名</string>
+    <string name="custom_manager_dialog_hint">例如 me.weishu.kernelsu</string>
+    <string name="action_save">保存</string>
+    <string name="toast_empty_package">包名不能为空</string>
+
+    <string name="toast_shizuku_too_old">Shizuku 版本过低，需要支持 UserService 的 v11+</string>
+    <string name="toast_shizuku_permission_request_failed">Shizuku 授权请求失败: %1$s</string>
+    <string name="toast_shizuku_wrong_uid">Shizuku 当前 uid=%1$d，需要 shell(2000) 或 root(0)</string>
+    <string name="shizuku_dialog_title">需要 Shizuku</string>
+    <string name="shizuku_dialog_message">本 App 不申请 root 以外的特殊权限，所有高权限命令都交给 Shizuku 的 shell 用户服务执行。\n\n1. 安装并打开 Shizuku\n2. 用无线调试或 adb 启动 Shizuku\n3. 回到本页授予权限</string>
+    <string name="action_got_it">知道了</string>
+    <string name="toast_open_shizuku_failed">打不开 Shizuku: %1$s</string>
+    <string name="fail_probe">probe 未通过：环境不满足或 /dev/uhid、tracefs 不可用</string>
+    <string name="fail_leak">leak 未拿到 KASLR slide（可重启后再试）</string>
+    <string name="fail_makeko">按 slide 生成 kernelsu.ko 失败</string>
+    <string name="fail_chain">完整链失败或未达到 su check ok</string>
+</resources>

@@ -1,0 +1,80 @@
+plugins {
+    id 'com.android.application'
+}
+
+def versionProps = new Properties()
+rootProject.file('version.properties').withInputStream { versionProps.load(it) }
+def versionCodeValue = project.findProperty('versionCode') ?: versionProps.getProperty('VERSION_CODE')
+def versionNameValue = project.findProperty('versionName') ?: versionProps.getProperty('VERSION_NAME')
+
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+def releaseStoreFile = project.findProperty('releaseStoreFile') ?: keystoreProps.getProperty('storeFile')
+def releaseStorePassword = project.findProperty('releaseStorePassword') ?: keystoreProps.getProperty('storePassword')
+def releaseKeyAlias = project.findProperty('releaseKeyAlias') ?: keystoreProps.getProperty('keyAlias')
+def releaseKeyPassword = project.findProperty('releaseKeyPassword') ?: keystoreProps.getProperty('keyPassword')
+def hasReleaseKey = releaseStoreFile && releaseStorePassword && releaseKeyAlias
+
+android {
+    namespace 'com.x100s.temproot'
+    compileSdk 36
+
+    buildFeatures {
+        aidl = true
+        buildConfig = true
+    }
+
+    defaultConfig {
+        applicationId 'com.x100s.temproot.pd2324j'
+        minSdk 30
+        targetSdk 36
+        versionCode versionCodeValue.toInteger()
+        versionName versionNameValue
+        ndk { abiFilters 'arm64-v8a' }
+    }
+
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile rootProject.file(releaseStoreFile)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword ?: releaseStorePassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+        warningsAsErrors false
+    }
+}
+
+dependencies {
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+    implementation 'com.google.android.material:material:1.14.0'
+}

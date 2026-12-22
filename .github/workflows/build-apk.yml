@@ -1,0 +1,70 @@
+name: Build X100S Pro PD2324J One-Tap Root APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Android SDK 36
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$SDKM" ]; then
+            yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+            "$SDKM" "platforms;android-36" "build-tools;36.0.0" >/dev/null 2>&1 || true
+          fi
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list_installed 2>/dev/null | head -20 || true
+
+      - name: Verify assets
+        run: python3 tools/verify_assets.py
+
+      - name: Build release APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          ls -lh app/build/outputs/apk/release/
+
+      - name: Rename and checksum
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release.apk out/X100SPro_PD2324J_一键临时Root.apk
+          cd out && sha256sum *.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: X100SPro-PD2324J-OneTapRoot
+          path: out/
+          if-no-files-found: error
+
+      - name: Publish release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.apk
+          body: |
+            vivo X100S Pro / PD2324J 一键临时 Root（CVE-2026-99491 + KernelSU LKM）
+            内核 6.1.172-android14-11-maybe-dirty
+            基于 YOUIMARK/cve-2026-99491-vivo-x100s-temproot 的 android-app 适配。
+          generate_release_notes: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

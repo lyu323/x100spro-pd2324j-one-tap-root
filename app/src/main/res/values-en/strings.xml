@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+    <string name="app_name">X100s TempRoot 99491</string>
+
+    <string name="language_switch_label">中文</string>
+    <string name="language_switch_description">Switch to Chinese</string>
+    <string name="toast_language_busy">Language can\'t be changed while a task is running</string>
+    <string name="github_button_description">Open GitHub repository</string>
+    <string name="toast_github_unavailable">No browser available; GitHub URL copied</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_terminal">Terminal</string>
+    <string name="tab_log">Logs</string>
+    <string name="tab_about">About</string>
+
+    <string name="header_kicker">VIVO X100S PRO  ·  PD2324J</string>
+    <string name="header_title">Temporary Root</string>
+    <string name="header_subtitle">17.3.6.11  ·  6.1.172  ·  CVE-2026-99491 + KernelSU</string>
+
+    <string name="status_waiting_shizuku">Waiting for Shizuku</string>
+    <string name="status_initial_subtitle">Install and start Shizuku, then return here.</string>
+    <string name="detail_device">Device</string>
+    <string name="detail_firmware">Firmware</string>
+    <string name="detail_kernel">Kernel</string>
+    <string name="detail_manager">Manager</string>
+
+    <string name="manager_kicker">ROOT MANAGER</string>
+    <string name="manager_switch">Change</string>
+    <string name="manager_hint">Preselect KernelSU / KernelSU-Next / SukiSU-Nova / FinaSU / BakaSU or a custom package; tap Switch to pick an installed manager. Its libksud.so provides ksud and the 6.1 kernelsu.ko.</string>
+
+    <string name="steps_title">Procedure</string>
+    <string name="step_check_title">Environment check</string>
+    <string name="step_assets_title">Prepare assets</string>
+    <string name="step_manager_title">Prepare root manager</string>
+    <string name="step_selinux_title">Probe + KASLR slide</string>
+    <string name="step_fake_title">99491 + KernelSU</string>
+    <string name="step_verify_title">Verify root</string>
+    <string name="step_clean_title">Clean traces</string>
+    <string name="step_pending">Pending</string>
+
+    <string name="action_one_click">One-tap Temporary Root</string>
+    <string name="action_check_only">Check only</string>
+    <string name="action_open_shizuku">Open Shizuku</string>
+    <string name="action_clean_traces">Clean root traces</string>
+    <string name="button_running">Running…</string>
+    <string name="home_warning">For your own vivo X100S Pro with firmware PD2324J_A_17.3.6.11.W10.V000L1 only.\nDoes not write boot / init_boot / vbmeta / super; root disappears after a reboot.\nAfter temporary root succeeds, temporary traces are cleaned (slide, kernelsu-332-final.ko, ksu_stage.sh, timer.log ...); KernelSU userland files under /data/adb are kept.</string>
+
+    <string name="terminal_title">Command Terminal</string>
+    <string name="terminal_hint">After root: su -c (u:r:ksu:s0)</string>
+    <string name="terminal_input_hint">id / getenforce / ls -l /data/adb</string>
+    <string name="action_run">Run</string>
+    <string name="terminal_service_disconnected">[Error] Shizuku user service is not connected</string>
+    <string name="terminal_exception">[Error] %1$s</string>
+
+    <string name="log_title">Run Log</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_clear">Clear</string>
+    <string name="toast_copy_failed">Copy failed</string>
+    <string name="toast_log_copied">Log copied</string>
+
+    <string name="about_device">Device</string>
+    <string name="about_firmware">Firmware</string>
+    <string name="about_method">Root method</string>
+    <string name="about_manager">Root manager</string>
+    <string name="about_manager_value">ksud + ko extracted from the selected manager APK</string>
+    <string name="about_bridge">Execution bridge</string>
+    <string name="about_bridge_value">Shizuku UserService (shell, uid 2000)</string>
+    <string name="about_partitions">Partitions written</string>
+    <string name="about_partitions_value">None (boot / init_boot / vbmeta / super untouched)</string>
+    <string name="about_notes_title">Usage limits</string>
+    <string name="about_notes_text">· Only for your own device; kernel must be 6.1.172-android14-11-maybe-dirty.\n· Firmware 17.3.6.11 is NOT verified upstream; assets come from the 17.3.5.8 build with the same kernel string.\n· Re-run after every reboot; the slide changes each boot; run the full chain once per clean boot.\n· Do not kill the app, cut power, or install/update a manager during rooting.\n· After a KernelSU upgrade, re-extract the embedded ko from the new libksud.so.\n· If the phone becomes unstable, a normal reboot clears the temporary root runtime.</string>
+    <string name="about_credits_title">Open Source &amp; Licenses</string>
+    <string name="about_credits_text">PD2403-port / wacom-native / RootMyZ9Turbo: upstream references.\nShizuku: RikkaApps / Shizuku-API.\nKernelSU: GPL-2.0 (bundled ksud 3.3.2-7 and kernelsu.ko come from the installed manager).\nThis project contains personal device adaptations only.</string>
+
+    <string name="status_shizuku_granted">Connected / Authorized</string>
+    <string name="status_shizuku_denied">Connected / Not authorized</string>
+    <string name="status_shizuku_not_running">Not running</string>
+    <string name="status_running_title">Running</string>
+    <string name="status_running_subtitle">Keep the screen on. Do not lock the phone or disconnect Shizuku.</string>
+    <string name="status_offline_subtitle">Start Shizuku, then return here. This build targets kernel 6.1.172-android14-11-maybe-dirty.</string>
+    <string name="status_auth_title">Authorization needed</string>
+    <string name="status_auth_subtitle">Shizuku will ask for permission when you tap One-tap Temporary Root.</string>
+    <string name="status_binding_title">Connecting</string>
+    <string name="status_binding_subtitle">Starting the Shizuku user service.</string>
+    <string name="status_rooted_title">Temporary root active</string>
+    <string name="status_rooted_subtitle">KernelSU is loaded. A reboot restores the original state.</string>
+    <string name="status_ready_title">Ready</string>
+    <string name="status_ready_subtitle">The environment is connected and ready for one-tap temporary root.</string>
+    <string name="status_failed_title">Failed</string>
+
+    <string name="log_service_connected">Shizuku user service connected</string>
+    <string name="log_service_disconnected">Shizuku user service disconnected</string>
+    <string name="log_permission_granted">Shizuku permission granted</string>
+    <string name="log_permission_denied">Shizuku permission denied</string>
+    <string name="toast_permission_required">Shizuku permission is required</string>
+    <string name="log_bind_failed">bindUserService failed: %1$s</string>
+    <string name="log_bind_timeout">User service bind timed out</string>
+    <string name="toast_connecting_retry">Connecting to the Shizuku user service. Try again shortly.</string>
+    <string name="toast_connecting_ellipsis">Connecting to the Shizuku user service…</string>
+    <string name="log_check_header">=== Environment check ===\n%1$s\n</string>
+    <string name="toast_check_passed">Environment check passed</string>
+    <string name="toast_check_failed">Environment check failed. See the log.</string>
+    <string name="log_check_failed">Check failed: %1$s</string>
+
+    <string name="dialog_clean_title">Clean root traces</string>
+    <string name="dialog_clean_message">"The following known traces will be deleted:\n\n· In /data/local/tmp/tr99491-hal-v2/: slide, kernelsu-332-final.ko, root/\n· /data/local/tmp/ksu_stage.sh, timer.log, su_manager_pkg, ksud_path\n· /data/local/rms, /data/local/vdat, etc.\n\nThe kernel module and KernelSU files under /data/adb are kept (unusable after reboot).\nLogs already shown in the UI are unaffected. Deletion cannot be undone."</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm_delete">Delete</string>
+    <string name="log_clean_header">=== Clean root traces ===\n%1$s</string>
+    <string name="toast_traces_cleaned">Root traces cleaned</string>
+    <string name="toast_traces_incomplete">Trace cleanup incomplete. See the log.</string>
+    <string name="log_clean_failed">Cleanup failed: %1$s</string>
+    <string name="toast_clean_failed">Cleanup failed. See the log.</string>
+
+    <string name="toast_checking_manager">Validating the root manager. Please wait.</string>
+    <string name="log_root_start">=== One-tap temporary root started ===</string>
+    <string name="state_checking">Checking</string>
+    <string name="state_not_passed">Failed</string>
+    <string name="state_rooted">Rooted</string>
+    <string name="state_passed">Passed</string>
+    <string name="state_not_selected">Not selected</string>
+    <string name="state_validating">Validating</string>
+    <string name="state_invalid">Invalid</string>
+    <string name="state_extracting">Extracting</string>
+    <string name="state_failed">Failed</string>
+    <string name="state_done">Done</string>
+    <string name="state_preparing">Preparing</string>
+    <string name="state_prepare_failed">Prep failed</string>
+    <string name="state_switching">Switching</string>
+    <string name="state_running">Running</string>
+    <string name="state_not_loaded">Not loaded</string>
+    <string name="state_loaded">Loaded</string>
+    <string name="state_verifying">Verifying</string>
+    <string name="state_succeeded">Succeeded</string>
+    <string name="state_cleaning">Cleaning</string>
+    <string name="state_cleaned">Cleaned</string>
+    <string name="state_incomplete">Incomplete</string>
+
+    <string name="fail_preflight">Environment check failed: %1$s</string>
+    <string name="fail_already_rooted">Temporary root is already active. Reboot the phone before running again.</string>
+    <string name="fail_select_manager">Tap \"Change\" to select a root manager first.</string>
+    <string name="manager_validation_failed">Root manager validation failed: %1$s</string>
+    <string name="fail_assets">Failed to install assets</string>
+    <string name="fail_manager_prepare">Failed to prepare the root manager: %1$s</string>
+    <string name="fail_selinux">SELinux did not switch to Permissive</string>
+    <string name="log_fake_start">99491 full chain started (up to ~3 minutes) ...</string>
+    <string name="fail_late_load">late-load did not complete; check the KernelSU and feature status in the log</string>
+    <string name="fail_root_verify">Root verification failed. See the log.</string>
+    <string name="log_root_ready">=== Temporary root is ready ===</string>
+    <string name="toast_root_ready_all">Temporary root is ready. Traces cleaned and manager opened.</string>
+    <string name="toast_root_ready_clean_failed">Temporary root is ready, but trace cleanup did not finish. See the log.</string>
+    <string name="toast_root_ready_launch_failed">Temporary root is ready, but the manager could not be opened automatically. Open it manually.</string>
+    <string name="toast_root_ready_both_failed">Temporary root is ready, but trace cleanup and opening the manager did not finish. See the log.</string>
+    <string name="log_exception">Exception: %1$s</string>
+    <string name="fail_exception">Execution error. See the log.</string>
+
+    <string name="checking_manager_label">Validating · %1$s</string>
+    <string name="manager_custom_label">Custom · %1$s</string>
+    <string name="toast_bad_package">Invalid package name format</string>
+    <string name="toast_switch_while_busy">A task is running. Try switching again later.</string>
+    <string name="toast_authorize_first">Grant Shizuku permission and connect the user service first</string>
+    <string name="error_validation_exception">Validation service error: %1$s</string>
+    <string name="error_no_validation_result">No validation result</string>
+    <string name="fallback_see_log">See the log.</string>
+    <string name="log_manager_valid">Root manager validated: %1$s</string>
+    <string name="toast_manager_selected">Validated and selected: %1$s</string>
+
+    <string name="manager_dialog_title">Select Root Manager</string>
+    <string name="manager_dialog_custom">Custom package name…</string>
+    <string name="custom_manager_dialog_title">Custom Root Manager Package</string>
+    <string name="custom_manager_dialog_hint">e.g. me.weishu.kernelsu</string>
+    <string name="action_save">Save</string>
+    <string name="toast_empty_package">Package name cannot be empty</string>
+
+    <string name="toast_shizuku_too_old">Shizuku is too old; v11+ with UserService support is required</string>
+    <string name="toast_shizuku_permission_request_failed">Shizuku permission request failed: %1$s</string>
+    <string name="toast_shizuku_wrong_uid">Shizuku is running as uid=%1$d; shell (2000) or root (0) is required</string>
+    <string name="shizuku_dialog_title">Shizuku Required</string>
+    <string name="shizuku_dialog_message">This app requests no special permissions beyond root. All privileged commands run through Shizuku\'s shell user service.\n\n1. Install and open Shizuku\n2. Start Shizuku via wireless debugging or adb\n3. Return here and grant permission</string>
+    <string name="action_got_it">Got it</string>
+    <string name="toast_open_shizuku_failed">Unable to open Shizuku: %1$s</string>
+    <string name="fail_probe">probe failed: environment not ready or /dev/uhid / tracefs unavailable</string>
+    <string name="fail_leak">leak did not return a KASLR slide (reboot and retry)</string>
+    <string name="fail_makeko">failed to build kernelsu.ko for the slide</string>
+    <string name="fail_chain">full chain failed or su check ok not seen</string>
+</resources>

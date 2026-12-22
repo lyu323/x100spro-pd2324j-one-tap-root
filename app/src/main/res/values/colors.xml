@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF0A0A0B</color>
+    <color name="surface">#FF121214</color>
+    <color name="surface2">#FF1A1A1D</color>
+    <color name="line">#FF2C2C31</color>
+    <color name="text">#FFF2F2F5</color>
+    <color name="muted">#FF8E8E95</color>
+    <color name="success">#FF9AE6B4</color>
+    <color name="warn">#FFE6C86E</color>
+    <color name="danger">#FFE69A9A</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

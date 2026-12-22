@@ -1,0 +1,10 @@
+*.iml
+.gradle
+/local.properties
+# /keystore.properties  -- 本仓库用固定自签名密钥，CI 需要此文件
+/x100sroot.keystore
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
